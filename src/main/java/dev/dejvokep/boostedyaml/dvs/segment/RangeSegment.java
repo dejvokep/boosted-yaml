@@ -163,7 +163,7 @@ public class RangeSegment implements Segment {
                 return -1;
 
             try {
-                return getRangeIndex(Integer.parseInt(versionId.substring(index, fill)));
+                return getRangeIndex(Integer.parseInt(versionId.substring(index, index + fill)));
             } catch (NumberFormatException ignored) {
                 return -1;
             }

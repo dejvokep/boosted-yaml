@@ -55,6 +55,26 @@ class PatternTest {
     }
 
     @Test
+    void getVersionWithFilledSegment() {
+        // Pattern with a filled segment after the first one
+        Pattern pattern = new Pattern(Segment.range(1, 100), Segment.literal("."), Segment.range(0, 100, 1, 2));
+        // Create a version
+        Version version = pattern.getVersion("1.05");
+        // Assert all cursors
+        assertNotNull(version);
+        assertEquals(0, version.getCursor(0));
+        assertEquals(0, version.getCursor(1));
+        assertEquals(5, version.getCursor(2));
+        // Create a version
+        version = pattern.getVersion("12.34");
+        // Assert all cursors
+        assertNotNull(version);
+        assertEquals(11, version.getCursor(0));
+        assertEquals(0, version.getCursor(1));
+        assertEquals(34, version.getCursor(2));
+    }
+
+    @Test
     void getFirstVersion() {
         assertEquals(PATTERN.getVersion("1.0"), PATTERN.getFirstVersion());
     }

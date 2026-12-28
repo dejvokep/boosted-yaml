@@ -42,6 +42,11 @@ class RangeSegmentTest {
         assertEquals(-1, segment.parse("4", 0));
         assertEquals(2, segment.parse("04", 0));
         assertEquals(1, segment.parse("02", 0));
+        // Not at the start of the version ID
+        assertEquals(2, segment.parse("1.04", 2));
+        assertEquals(1, segment.parse("10.02", 3));
+        assertEquals(-1, segment.parse("10.03", 3));
+        assertEquals(-1, segment.parse("10.0", 3));
     }
 
     @Test
